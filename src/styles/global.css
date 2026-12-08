@@ -65,7 +65,6 @@ nav,
 header {
   justify-content: space-between;
   padding: 1.25rem 0;
-  border-bottom: 1px solid var(--linea);
 }
 header a {
   text-decoration: none;
@@ -302,7 +301,17 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  z-index: -1;
+  width: 100vw;
+  transform: translateX(-50%);
   background: #2b1d14;
+  border-bottom: 1px solid var(--linea);
+  box-sizing: border-box;
 }
 section {
   scroll-margin-top: 6rem;
