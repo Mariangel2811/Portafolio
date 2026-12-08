@@ -1,0 +1,43 @@
+---
+import Logo from './Logo.astro';
+import data from '../data/portafolio.json';
+const { skills } = data;
+---
+
+<section id="habilidades">
+  <h2>Habilidades</h2>
+  <div class="cinta" aria-hidden="true">
+    <div>
+      {
+        [0, 1].map(() => (
+          <span>
+            {skills
+              .flatMap((g) => g.items)
+              .map((i) => (
+                <Logo nombre={i} />
+              ))}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+  <div class="grid">
+    {
+      skills.map((g) => (
+        <div class="card">
+          <>
+            <h3>{g.title}</h3>
+            <ul class="tags">
+              {g.items.map((i) => (
+                <li>
+                  <Logo nombre={i} />
+                  {i}
+                </li>
+              ))}
+            </ul>
+          </>
+        </div>
+      ))
+    }
+  </div>
+</section>

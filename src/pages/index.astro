@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import data from '../data/portafolio.json';
+import Presentacion from '../components/Presentacion.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Habilidades from '../components/Habilidades.astro';
+import Trayectoria from '../components/Trayectoria.astro';
+import Proyectos from '../components/Proyectos.astro';
+const { profile } = data;
+---
+
+<Base title={profile.seoTitle} description={profile.seoDescription}>
+  <Presentacion />
+  <SobreMi />
+  <Habilidades />
+  <Trayectoria />
+  <Proyectos />
+</Base>

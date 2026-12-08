@@ -1,0 +1,32 @@
+---
+import Logo from './Logo.astro';
+import data from '../data/portafolio.json';
+const { profile: p, contact } = data;
+---
+
+<div class="intro" aria-hidden="true">
+  {
+    p.name
+      .split(' ')
+      .map((n) => n[0])
+      .join('')
+  }
+</div>
+<section class="hero">
+  <p class="hola">Hola, soy</p>
+  <h1>{p.name}</h1>
+  <p class="lema">{p.headline}</p>
+  <a class="boton" href="#proyectos">Mis proyectos →</a>
+  <ul class="contacto" id="contacto" aria-label="Contacto">
+    {
+      contact.map((c) => (
+        <li>
+          <a href={c.url}>
+            <Logo nombre={c.label} />
+            {c.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
