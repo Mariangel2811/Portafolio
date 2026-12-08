@@ -1,0 +1,15 @@
+---
+import { ruta } from '../data/rutas.js';
+import data from '../data/portafolio.json';
+---
+
+<header>
+  <strong><a href={ruta()}>{data.profile.name}</a></strong>
+  <nav aria-label="Principal">
+    {
+      ['habilidades', 'trayectoria', 'proyectos', 'contacto'].map((s) => (
+        <a href={ruta(s === 'contacto' ? '#top' : '#' + s)}>{s[0].toUpperCase() + s.slice(1)}</a>
+      ))
+    }
+  </nav>
+</header>

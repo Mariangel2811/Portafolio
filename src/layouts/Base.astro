@@ -1,0 +1,23 @@
+---
+import { ruta } from '../data/rutas.js';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import '../styles/global.css';
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="icon" href={ruta('favicon.svg')} />
+  </head>
+  <body>
+    <div class="progreso" aria-hidden="true"></div>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <Encabezado />
+    <main id="contenido"><slot /></main>
+    <Pie />
+  </body>
+</html>

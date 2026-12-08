@@ -1,0 +1,26 @@
+---
+import * as si from 'simple-icons';
+const { nombre } = Astro.props;
+const claves = {
+  typescript: 'siTypescript',
+  javascript: 'siJavascript',
+  html: 'siHtml5',
+  css: 'siCss',
+  rust: 'siRust',
+  linux: 'siLinux',
+  git: 'siGit',
+  github: 'siGithub',
+  gmail: 'siGmail',
+  correo: 'siGmail',
+  astro: 'siAstro',
+};
+const icono = si[claves[nombre.toLowerCase()]];
+---
+
+{
+  icono && (
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={icono.path} />
+    </svg>
+  )
+}
