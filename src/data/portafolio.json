@@ -134,7 +134,8 @@
       ],
       "demoUrl": "",
       "repoUrl": "https://github.com/Mariangel2811/Statium-Gestor-de-Liga-Deportiva",
-      "id": "statium-gestor-de-liga-deportiva"
+      "id": "statium-gestor-de-liga-deportiva",
+      "featured": true
     }
   ]
 }

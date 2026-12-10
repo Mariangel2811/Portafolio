@@ -2,6 +2,8 @@
 import { ruta } from '../data/rutas.js';
 import Encabezado from '../components/Encabezado.astro';
 import Pie from '../components/Pie.astro';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/plus-jakarta-sans/index.css';
 import '../styles/global.css';
 const { title, description } = Astro.props;
 ---
@@ -11,13 +13,105 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title><meta name="description" content={description} />
+    <meta name="theme-color" content="#0f0a07" />
     <link rel="icon" href={ruta('favicon.svg')} />
+    <script is:inline>
+      (() => {
+        let guardado;
+        try {
+          guardado = localStorage.getItem('tema');
+        } catch {}
+        const tema =
+          guardado === 'claro' || guardado === 'oscuro'
+            ? guardado
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+              ? 'claro'
+              : 'oscuro';
+        document.documentElement.dataset.theme = tema;
+      })();
+    </script>
   </head>
   <body>
     <div class="progreso" aria-hidden="true"></div>
     <a class="salto" href="#contenido">Saltar al contenido</a>
     <Encabezado />
-    <main id="contenido"><slot /></main>
+    <main id="contenido" class="contenedor"><slot /></main>
     <Pie />
+    <script>
+      const raiz = document.documentElement;
+      const metaColor = document.querySelector('meta[name="theme-color"]');
+
+      /* Selector de tema */
+      const botonTema = document.querySelector('.tema');
+      const actualizarBoton = () => {
+        const claro = raiz.dataset.theme === 'claro';
+        botonTema?.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+        botonTema?.setAttribute('title', claro ? 'Tema oscuro' : 'Tema claro');
+        metaColor?.setAttribute('content', claro ? '#f5f1ea' : '#0f0a07');
+      };
+      actualizarBoton();
+
+      botonTema?.addEventListener('click', () => {
+        const tema = raiz.dataset.theme === 'claro' ? 'oscuro' : 'claro';
+        raiz.dataset.theme = tema;
+        try {
+          localStorage.setItem('tema', tema);
+        } catch {}
+        actualizarBoton();
+      });
+
+      /* Sección activa en la navegación */
+      const enlaces = [...document.querySelectorAll('header nav a')];
+      const destinos = enlaces
+        .map((enlace) => [enlace, document.getElementById(enlace.hash.slice(1))])
+        .filter(([, destino]) => destino);
+      const visibles = new Set();
+
+      const actualizarNav = () => {
+        const activo =
+          window.scrollY < 120
+            ? enlaces.find((enlace) => enlace.hash.endsWith('#contacto'))
+            : destinos.find(([, destino]) => visibles.has(destino.id))?.[0];
+        enlaces.forEach((enlace) => {
+          if (enlace === activo) enlace.setAttribute('aria-current', 'true');
+          else enlace.removeAttribute('aria-current');
+        });
+      };
+
+      const navObserver = new IntersectionObserver(
+        (entradas) => {
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) visibles.add(entrada.target.id);
+            else visibles.delete(entrada.target.id);
+          });
+          actualizarNav();
+        },
+        { rootMargin: '-45% 0px -50% 0px' }
+      );
+      destinos.forEach(([, destino]) => navObserver.observe(destino));
+      actualizarNav();
+      window.addEventListener('scroll', () => {
+        if (window.scrollY < 120) actualizarNav();
+      }, { passive: true });
+
+      /* Reveal de respaldo si el navegador no soporta scroll-driven animations */
+      const main = document.querySelector('main');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (main && !CSS.supports('animation-timeline: view()') && !reduce) {
+        main.classList.add('reveal-js');
+        const observer = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((entrada) => {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add('is-visible');
+                observer.unobserve(entrada.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }
+        );
+        main.querySelectorAll(':scope > section').forEach((seccion) => observer.observe(seccion));
+      }
+    </script>
   </body>
 </html>
