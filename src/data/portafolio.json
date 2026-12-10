@@ -109,7 +109,7 @@
       "title": "Mentita y El Laberinto",
       "summary": "Prueba de movimiento de un personaje con sprites en cuatro direcciones.",
       "description": "Prueba de juego con un personaje hecho de hojas: sprites de frente, lados y espaldas con 8 cuadros cada uno, controlado con flechas y WASD. Ademas de varios laberintos.",
-      "imageUrl": "img/mentita-y-el-laberinto.jpg",
+      "imageUrl": "img/personaje-de-hojas.jpg",
       "imageAlt": "Ilustración de un personaje de hojas caminando",
       "technologies": [
         "JavaScript",

@@ -122,6 +122,10 @@ img {
   border-radius: 0.75rem;
   padding: 1.25rem;
 }
+.card h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
 .card:hover {
   border-color: var(--oro);
 }
