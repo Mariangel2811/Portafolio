@@ -96,8 +96,8 @@
       "title": "reactivity.js",
       "summary": "Componente de reactividad de variables para evaluar ecuaciones.",
       "description": "Pequeña librería en JavaScript con valores reactivos (ref) y canales: cuando una variable cambia, las ecuaciones que dependen de ella se vuelven a evaluar.",
-      "imageUrl": "",
-      "imageAlt": "Ilustración de nodos conectados que se actualizan en cadena",
+      "imageUrl": "img/reactivity-js.png",
+      "imageAlt": "Muestra de reactivity.js con valores reactivos y ecuaciones que se actualizan",
       "technologies": [
         "JavaScript"
       ],
@@ -107,7 +107,7 @@
     },
     {
       "title": "Mentita y El Laberinto",
-      "summary": "Prueba de movimiento de un personaje con sprites en cuatro direcciones.",
+      "summary": "Prueba de movimiento de un personaje con sprites en cuatro direcciones en un laberinto.",
       "description": "Prueba de juego con un personaje hecho de hojas: sprites de frente, lados y espaldas con 8 cuadros cada uno, controlado con flechas y WASD. Ademas de varios laberintos.",
       "imageUrl": "img/personaje-de-hojas.jpg",
       "imageAlt": "Ilustración de un personaje de hojas caminando",

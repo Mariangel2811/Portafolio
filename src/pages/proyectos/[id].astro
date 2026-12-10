@@ -10,7 +10,7 @@ const { x } = Astro.props;
 
 <Base title={`${x.title} · ${data.profile.name}`} description={x.summary}>
   <p><a href={ruta('#proyectos')}>← Volver a proyectos</a></p>
-  <h1>{x.title}</h1>
+  <h1 class="titulo-proyecto">{x.title}</h1>
   {x.imageUrl && <img src={ruta(x.imageUrl)} alt={x.imageAlt} />}
   <p>{x.description}</p>
   <ul class="tags">{x.technologies.map((t) => <li>{t}</li>)}</ul>

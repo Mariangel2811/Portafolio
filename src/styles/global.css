@@ -176,6 +176,10 @@ h1 {
   font-size: clamp(3rem, 13vw, 8rem);
   line-height: 1;
 }
+.titulo-proyecto {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+}
 .hola {
   font-size: 1.3rem;
   margin: 0;
@@ -184,6 +188,9 @@ h1 {
 .hero h1,
 .hero .lema {
   text-align: left;
+}
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
 }
 .boton {
   display: inline-block;
