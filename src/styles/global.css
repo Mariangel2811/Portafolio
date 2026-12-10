@@ -204,6 +204,16 @@
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
+  .fondo-puntos {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: radial-gradient(circle, var(--deco-punto) 1px, transparent 1.5px);
+    background-size: 1.75rem 1.75rem;
+  }
+
   /* Encabezado */
   header {
     position: sticky;
@@ -357,19 +367,6 @@
     background: radial-gradient(circle, var(--glow), transparent 68%);
     filter: blur(24px);
     pointer-events: none;
-  }
-
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.9;
-    background-image: radial-gradient(circle, var(--deco-punto) 1px, transparent 1.5px);
-    background-size: 1.75rem 1.75rem;
-    -webkit-mask-image: radial-gradient(ellipse 80% 95% at 18% 45%, #000 0%, transparent 82%);
-    mask-image: radial-gradient(ellipse 80% 95% at 18% 45%, #000 0%, transparent 82%);
   }
 
   .hero-deco {
