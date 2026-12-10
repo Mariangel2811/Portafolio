@@ -177,8 +177,8 @@ h1 {
   line-height: 1;
 }
 .titulo-proyecto {
-  font-size: clamp(2rem, 4vw, 3rem);
-  line-height: 1.15;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 .hola {
   font-size: 1.3rem;
