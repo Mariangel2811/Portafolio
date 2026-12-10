@@ -14,22 +14,24 @@ const { profile: p, contact } = data;
 </div>
 <section class="hero">
   <div class="hero-deco" aria-hidden="true"></div>
-  <p class="hola">Hola, soy</p>
-  <h1>{p.name}</h1>
-  <p class="lema">{p.headline}</p>
-  <a class="boton" href="#proyectos"
-    >Mis proyectos <span class="flecha" aria-hidden="true">→</span></a
-  >
-  <ul class="contacto" id="contacto" aria-label="Contacto">
-    {
-      contact.map((c) => (
-        <li>
-          <a href={c.url}>
-            <Logo nombre={c.label} />
-            {c.label}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="contenedor hero-contenido">
+    <p class="hola">Hola, soy</p>
+    <h1>{p.name}</h1>
+    <p class="lema">{p.headline}</p>
+    <a class="boton" href="#proyectos"
+      >Mis proyectos <span class="flecha" aria-hidden="true">→</span></a
+    >
+    <ul class="contacto" id="contacto" aria-label="Contacto">
+      {
+        contact.map((c) => (
+          <li>
+            <a href={c.url}>
+              <Logo nombre={c.label} />
+              {c.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>

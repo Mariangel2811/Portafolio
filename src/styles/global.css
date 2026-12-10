@@ -81,6 +81,7 @@
     scroll-behavior: smooth;
     background: var(--fondo-2);
     scrollbar-color: var(--oro) var(--fondo-2);
+    overflow-x: clip;
   }
 
   body {
@@ -339,10 +340,14 @@
     overflow: clip;
     display: grid;
     align-content: center;
-    gap: 1.25rem;
     min-height: min(82vh, 52rem);
     padding-block: 5rem 3rem;
     text-align: left;
+  }
+
+  .hero-contenido {
+    display: grid;
+    gap: 1.25rem;
   }
 
   .hero::before {
@@ -779,6 +784,15 @@
   .titulo-proyecto {
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     margin-bottom: var(--esp-2);
+  }
+
+  .proyecto-detalle {
+    padding-block: 3rem 5rem;
+  }
+
+  .proyecto-detalle .tags {
+    justify-content: flex-start;
+    margin-top: var(--esp-2);
   }
 
   /* Cinta de tecnologías */

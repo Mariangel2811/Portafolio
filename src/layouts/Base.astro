@@ -35,7 +35,7 @@ const { title, description } = Astro.props;
     <div class="progreso" aria-hidden="true"></div>
     <a class="salto" href="#contenido">Saltar al contenido</a>
     <Encabezado />
-    <main id="contenido" class="contenedor"><slot /></main>
+    <main id="contenido"><slot /></main>
     <Pie />
     <script>
       const raiz = document.documentElement;

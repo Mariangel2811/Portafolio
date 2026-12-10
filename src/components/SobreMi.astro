@@ -4,7 +4,7 @@ import data from '../data/portafolio.json';
 const { profile: p } = data;
 ---
 
-<section class="sobre">
+<section class="sobre contenedor">
   <div><h2>Sobre mí</h2><p>{p.summary}</p></div>
   {p.photoUrl && <img class="foto" src={ruta(p.photoUrl)} alt={p.photoAlt} />}
 </section>
